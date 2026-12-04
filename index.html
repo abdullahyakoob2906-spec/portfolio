@@ -197,14 +197,7 @@
 
             <!-- Interactive 'Preview My Photo' Button -->
             <div class="mt-4 flex justify-center">
-              <label for="profile-upload"
-                     class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-aeroCard hover:bg-aeroCyan hover:text-[#0B132B] border border-aeroCyan/30 text-xs font-mono font-medium text-aeroCyan transition-all shadow-md">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
-                </svg>
-                <span>Preview My Photo</span>
-              </label>
-              <input id="profile-upload" type="file" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)" />
+             
             </div>
           </div>
         </div>
@@ -816,7 +809,7 @@
                    class="cursor-pointer absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#0B132B]/85 hover:bg-aeroCyan text-slate-300 hover:text-[#0B132B] border border-aeroCyan/30 text-[11px] font-mono transition-colors">
               + Preview Image
             </label>
-            <input id="upload-${project.id}" type="file" accept="image/*" class="hidden" onchange="previewCardImage(event, '${project.id}')" />
+           
           </div>
 
           <!-- Card Body -->
