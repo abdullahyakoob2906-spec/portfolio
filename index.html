@@ -25,14 +25,14 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            void: '#0A0F1D',
-            obsidian: '#0E1526',
-            carbon: '#131D33',
-            ivory: '#F1F5F9',
-            slateWarm: '#94A3B8',
-            icePure: '#87CEEB',
-            iceLight: '#E0F2FE',
-            iceDeep: '#3882A8',
+            void: '#050507',
+            obsidian: '#0B0B0E',
+            carbon: '#111116',
+            ivory: '#F5F2EB',
+            slateWarm: '#A39E93',
+            goldPure: '#D4AF37',
+            goldLight: '#FCF6BA',
+            goldDeep: '#AA771C',
           }
         }
       }
@@ -41,83 +41,1094 @@
 
   <style>
     body {
-      background-color: #0A0F1D;
-      color: #F1F5F9;
+      background-color: #050507;
+      color: #F5F2EB;
     }
 
-    /* Brushed Metallic Ice Blue & Silver Text Gradient */
-    .ice-text {
-      background: linear-gradient(135deg, #5BA4CF 0%, #E0F2FE 35%, #87CEEB 65%, #F8FAFC 85%, #4682B4 100%);
+    /* Brushed Metallic Gold Text Gradient */
+    .gold-text {
+      background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 35%, #B38728 65%, #FBF5B7 85%, #AA771C 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    /* Brushed Metallic Ice Blue Button with Sheen */
-    .btn-ice {
-      background: linear-gradient(135deg, #5BA4CF 0%, #E0F2FE 35%, #87CEEB 65%, #F8FAFC 85%, #4682B4 100%);
+    /* Brushed Metallic Gold Button with Sheen */
+    .btn-gold {
+      background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 35%, #B38728 65%, #FBF5B7 85%, #AA771C 100%);
       background-size: 200% auto;
-      color: #0A0F1D;
-      box-shadow: 0 4px 20px -4px rgba(135, 206, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      color: #050507;
+      box-shadow: 0 4px 20px -4px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.25s ease;
     }
-    .btn-ice:hover {
+    .btn-gold:hover {
       background-position: right center;
       transform: translateY(-1px);
-      box-shadow: 0 8px 26px -4px rgba(135, 206, 235, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 26px -4px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
     }
 
-    /* Subtle Aerospace Blueprint Grid + Radial Ice Blue Ambient Glow */
+    /* Subtle Aerospace Blueprint Grid + Radial Gold Ambient Glow */
     .aero-blueprint {
-      background-color: #0A0F1D;
+      background-color: #050507;
       background-image:
-        radial-gradient(circle at 80% 18%, rgba(135, 206, 235, 0.10) 0%, transparent 48%),
-        radial-gradient(circle at 12% 85%, rgba(56, 130, 168, 0.08) 0%, transparent 45%),
-        linear-gradient(rgba(135, 206, 235, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(135, 206, 235, 0.045) 1px, transparent 1px),
-        linear-gradient(rgba(241, 245, 249, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(241, 245, 249, 0.02) 1px, transparent 1px);
+        radial-gradient(circle at 80% 18%, rgba(212, 175, 55, 0.09) 0%, transparent 48%),
+        radial-gradient(circle at 12% 85%, rgba(179, 135, 40, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(245, 242, 235, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 242, 235, 0.018) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
     }
 
-    /* Dark Glassmorphic Metallic Navy Card */
+    /* Dark Glassmorphic Metallic Card */
     .metal-card {
-      background: linear-gradient(160deg, rgba(19, 29, 51, 0.92) 0%, rgba(14, 21, 38, 0.96) 100%);
-      border: 1px solid rgba(135, 206, 235, 0.22);
-      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(224, 242, 254, 0.07);
+      background: linear-gradient(160deg, rgba(17, 17, 22, 0.92) 0%, rgba(11, 11, 14, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(252, 246, 186, 0.06);
       transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
     }
     .metal-card:hover {
-      border-color: rgba(224, 242, 254, 0.55);
-      box-shadow: 0 18px 40px -14px rgba(135, 206, 235, 0.18), inset 0 1px 0 rgba(224, 242, 254, 0.16);
+      border-color: rgba(252, 246, 186, 0.55);
+      box-shadow: 0 18px 40px -14px rgba(212, 175, 55, 0.16), inset 0 1px 0 rgba(252, 246, 186, 0.14);
     }
 
-    /* Thin Metallic Ice Blue Hairline Divider */
-    .ice-hairline {
+    /* Thin Metallic Gold Hairline Divider */
+    .gold-hairline {
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(135, 206, 235, 0.35) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 50%, transparent 100%);
     }
 
-    /* Metallic Ice Blue Badge Pill */
-    .ice-pill {
-      background: rgba(135, 206, 235, 0.08);
-      border: 1px solid rgba(135, 206, 235, 0.28);
-      color: #E0F2FE;
+    /* Metallic Gold Badge Pill */
+    .gold-pill {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #FCF6BA;
     }
 
-    /* Custom Dark-Navy Scrollbar */
+    /* Custom Dark-Gold Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0A0F1D; }
-    ::-webkit-scrollbar-thumb { background: #1E2C4A; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #5BA4CF; }
+    ::-webkit-scrollbar-track { background: #050507; }
+    ::-webkit-scrollbar-thumb { background: #262218; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B38728; }
   </style>
 </head>
 
-<body class="font-sans antialiased selection:bg-icePure/30 selection:text-ivory">
+<body class="font-sans antialiased selection:bg-goldPure/30 selection:text-ivory">
 
   <!-- ===================================================================== -->
   <!-- 1. TOP NAVIGATION BAR                                                 -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 w-full bg-void/90 backdrop-blur-md border-b border-[rgba(135,206,235,0.2)]">
+  <header class="sticky top-0 z-40 w-full bg-void/90 backdrop-blur-md border-b border-[rgba(212,175,55,0.2)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Monogram / Name -->
+        <a href="#about" class="flex items-center gap-3 group">
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-cinzel font-bold text-xs tracking-wider border border-[rgba(212,175,55,0.45)] bg-carbon gold-text group-hover:border-goldLight transition-colors">
+            AY
+          </span>
+          <span class="font-cinzel font-bold text-sm sm:text-base tracking-[0.14em] text-ivory uppercase">
+            ABDULLAH YAKOOB
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slateWarm">
+          <a href="#about" class="hover:text-goldLight transition-colors">About</a>
+          <a href="#academics" class="hover:text-goldLight transition-colors">Academics</a>
+          <a href="#experience" class="hover:text-goldLight transition-colors">Experience</a>
+          <a href="#projects" class="hover:text-goldLight transition-colors">Projects</a>
+          <a href="#skills" class="hover:text-goldLight transition-colors">Skills</a>
+          <a href="#honors" class="hover:text-goldLight transition-colors">Honors</a>
+          <a href="#contact" class="hover:text-goldLight transition-colors">Contact</a>
+        </nav>
+
+        <!-- Metallic Gold Download CV CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="Abdullah_Yakoob_CV.pdf" download
+             class="btn-gold inline-flex items-center gap-2 px-4 py-2 rounded-lg font-display font-bold text-xs sm:text-sm tracking-wide">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            <span>Download CV</span>
+          </a>
+
+          <button id="mobile-menu-btn" aria-label="Toggle Navigation"
+                  class="lg:hidden p-2 rounded-lg text-slateWarm hover:text-goldLight hover:bg-carbon border border-transparent hover:border-[rgba(212,175,55,0.3)] transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[rgba(212,175,55,0.2)] bg-obsidian px-4 pt-2 pb-4 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slateWarm hover:bg-carbon hover:text-goldLight">About</a>
+      <a href="#academics" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slateWarm hover:bg-carbon hover:text-goldLight">Academics</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slateWarm hover:bg-carbon hover:text-goldLight">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slateWarm hover:bg-carbon hover:text-goldLight">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slateWarm hover:bg-carbon hover:text-goldLight">Skills</a>
+      <a href="#honors" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slateWarm hover:bg-carbon hover:text-goldLight">Honors</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slateWarm hover:bg-carbon hover:text-goldLight">Contact</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative aero-blueprint overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
+
+      <!-- Eyebrow Tagline -->
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full gold-pill mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-goldLight"></span>
+        <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em]">
+          AERONAUTICAL ENGINEER &middot; AERODYNAMICS &middot; PROPULSION &middot; UAV DESIGN
+        </span>
+      </div>
+
+      <!-- Metallic Gold Name Heading -->
+      <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-bold tracking-wide gold-text leading-[1.08]">
+        Abdullah Yakoob
+      </h1>
+
+      <!-- Professional Summary -->
+      <p class="mt-6 text-base sm:text-lg text-slateWarm leading-relaxed max-w-3xl">
+        Aeronautical Engineering graduate (<span class="text-ivory font-medium">B.Tech, IARE / JNTUH</span>) specializing in <span class="text-ivory font-medium">computational fluid dynamics (CFD)</span>, <span class="text-ivory font-medium">finite element analysis (FEA)</span>, <span class="text-ivory font-medium">propulsion systems</span>, and <span class="text-ivory font-medium">fixed-wing UAV design</span>. Seeking to apply a strong foundation in aerodynamics and propulsion to innovate and optimize aerospace technologies.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#projects"
+           class="btn-gold inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg font-display font-bold text-sm sm:text-base tracking-wide">
+          <span>Explore Engineering Projects</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+
+        <a href="Abdullah_Yakoob_CV.pdf" download
+           class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-carbon/90 hover:bg-carbon border border-[rgba(212,175,55,0.35)] hover:border-goldLight text-ivory font-display font-semibold text-sm sm:text-base tracking-wide transition-colors">
+          <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>Download CV (PDF)</span>
+        </a>
+      </div>
+
+      <!-- 4 Key Metallic Stat Cards -->
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="metal-card rounded-xl p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-goldPure mb-1.5">01 // Global Rank</p>
+          <p class="font-display text-2xl sm:text-3xl font-bold gold-text">9th Global</p>
+          <p class="text-xs sm:text-sm text-slateWarm mt-1">SAE Aero Design East — Design</p>
+        </div>
+
+        <div class="metal-card rounded-xl p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-goldPure mb-1.5">02 // Research</p>
+          <p class="font-display text-2xl sm:text-3xl font-bold gold-text">2 Papers</p>
+          <p class="text-xs sm:text-sm text-slateWarm mt-1">ICMSC 2023 Singapore &amp; ICUAV 2025</p>
+        </div>
+
+        <div class="metal-card rounded-xl p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-goldPure mb-1.5">03 // National Honor</p>
+          <p class="font-display text-2xl sm:text-3xl font-bold gold-text">1st Place</p>
+          <p class="text-xs sm:text-sm text-slateWarm mt-1">AMC Antariksh National Aero Modelling</p>
+        </div>
+
+        <div class="metal-card rounded-xl p-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-goldPure mb-1.5">04 // English Fluency</p>
+          <p class="font-display text-2xl sm:text-3xl font-bold gold-text">7.5 / 9.0</p>
+          <p class="text-xs sm:text-sm text-slateWarm mt-1">IELTS Academic &middot; CEFR C1</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ACADEMIC BACKGROUND (DETAILED)                                     -->
+  <!-- ===================================================================== -->
+  <section id="academics" class="py-20 sm:py-24 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-goldPure mb-2">Academic Foundation</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-ivory">Academic Background</h2>
+      </div>
+
+      <!-- Primary Degree Card: B.Tech -->
+      <div class="metal-card rounded-2xl p-6 sm:p-8 mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-[rgba(212,175,55,0.18)]">
+          <div>
+            <span class="inline-block font-mono text-[11px] uppercase tracking-widest px-3 py-1 rounded-full gold-pill mb-3">
+              Undergraduate Engineering Degree
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ivory">
+              B.Tech in Aeronautical Engineering
+            </h3>
+            <p class="text-sm sm:text-base text-slateWarm mt-1.5">
+              Institute of Aeronautical Engineering (IARE), Autonomous &mdash; Affiliated to JNTUH, Hyderabad
+            </p>
+          </div>
+          <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+            <span class="font-mono text-xs sm:text-sm text-goldLight font-semibold">2021 – 2025 (Awarded Aug 2025)</span>
+            <span class="font-mono text-sm px-3 py-1 rounded-lg bg-void border border-[rgba(212,175,55,0.35)] text-ivory">
+              CGPA: <strong class="gold-text">6.38 / 10.0</strong> &middot; Second Class &middot; 160 Credits
+            </span>
+          </div>
+        </div>
+
+        <!-- Final Year Thesis Highlight -->
+        <div class="mt-6 p-4 sm:p-5 rounded-xl bg-void/80 border border-[rgba(212,175,55,0.2)]">
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-goldPure mb-1.5">Final Year Thesis</p>
+          <p class="font-display text-base sm:text-lg font-semibold text-ivory">
+            &ldquo;Computational Studies on Decay Characteristics of Supersonic Jets Manipulated by Rectangle Tabs&rdquo;
+          </p>
+          <p class="text-xs sm:text-sm text-slateWarm mt-1">
+            Supervised by <span class="text-ivory font-medium">Dr. G. Sravanthi</span>
+          </p>
+        </div>
+
+        <!-- Core Aerospace Coursework Grid -->
+        <div class="mt-6">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure mb-3">Core Aerospace Coursework</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">High-Speed Aerodynamics</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Computational Aerodynamics (CFD)</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Finite Element Analysis (FEA)</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Aerospace Propulsion</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Aircraft Stability &amp; Control</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Flight Vehicle Design</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Aerospace Structural Dynamics</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Wind Tunnel Testing Techniques</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">Unmanned Air Vehicles</div>
+            <div class="px-3.5 py-2.5 rounded-lg bg-void border border-[rgba(212,175,55,0.16)] text-xs sm:text-sm text-ivory/90">CAD / CAE / CAM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary & High School Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Intermediate MPC -->
+        <div class="metal-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <span class="font-mono text-xs text-goldPure uppercase tracking-wider">2019 – 2021</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded gold-pill font-semibold">88%</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ivory">Intermediate (MPC)</h3>
+            <p class="text-xs text-slateWarm mt-0.5">Mathematics, Physics, Chemistry</p>
+          </div>
+          <p class="text-sm text-slateWarm mt-4 pt-3 border-t border-[rgba(212,175,55,0.15)]">
+            Narayana Junior College (TSBIE), Telangana, India
+          </p>
+        </div>
+
+        <!-- Class X CBSE -->
+        <div class="metal-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <span class="font-mono text-xs text-goldPure uppercase tracking-wider">2019</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded gold-pill font-semibold">83%</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-ivory">Class X (CBSE)</h3>
+            <p class="text-xs text-slateWarm mt-0.5">Secondary School Education</p>
+          </div>
+          <p class="text-sm text-slateWarm mt-4 pt-3 border-t border-[rgba(212,175,55,0.15)]">
+            Ekashila High School, Warangal, Telangana, India
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. EXPERIENCE & LEADERSHIP                                            -->
+  <!-- ===================================================================== -->
+  <section id="experience" class="py-20 sm:py-24 bg-void">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-goldPure mb-2">Engineering Track Record</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-ivory">Experience &amp; Leadership</h2>
+      </div>
+
+      <div class="relative border-l border-[rgba(212,175,55,0.3)] pl-6 sm:pl-9 space-y-8 ml-2">
+
+        <!-- Pegasus Aerospace Systems -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[43px] top-1.5 w-3.5 h-3.5 rounded-full bg-goldPure ring-4 ring-void"></span>
+          <div class="metal-card rounded-xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+              <h3 class="font-display text-xl font-bold text-ivory">Research Division Intern</h3>
+              <span class="font-mono text-xs px-3 py-1 rounded-full gold-pill w-fit">Jan 2025 – Feb 2025</span>
+            </div>
+            <p class="font-mono text-xs sm:text-sm text-goldPure uppercase tracking-wider mb-4">
+              Pegasus Aerospace Systems &bull; Erode, Tamil Nadu
+            </p>
+            <ul class="space-y-2.5 text-sm text-slateWarm leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-goldLight font-mono mt-0.5">&#9656;</span>
+                <span>Worked in the aerospace research division applying Computational Fluid Dynamics (CFD) simulation tools and MATLAB programming to investigate <strong class="text-ivory font-medium">&ldquo;Aerodynamics of Wing with Structural Defects by Aircraft Static Response Characteristics&rdquo;</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-goldLight font-mono mt-0.5">&#9656;</span>
+                <span>Evaluated how localized structural defects influence wing stiffness, aerodynamic pressure distribution, and static aeroelastic deformation under flight loads.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SAE Aero Design East -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[43px] top-1.5 w-3.5 h-3.5 rounded-full bg-goldPure ring-4 ring-void"></span>
+          <div class="metal-card rounded-xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+              <h3 class="font-display text-xl font-bold text-ivory">Design Lead — SAE Aero Design East (Team IARE LAKSHYA)</h3>
+              <span class="font-mono text-xs px-3 py-1 rounded-full gold-pill w-fit">Aug 2023 – Mar 2024</span>
+            </div>
+            <p class="font-mono text-xs sm:text-sm text-goldPure uppercase tracking-wider mb-4">
+              Hosted in Lakeland, FL &mdash; Remote Participation from India
+            </p>
+            <ul class="space-y-2.5 text-sm text-slateWarm leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-goldLight font-mono mt-0.5">&#9656;</span>
+                <span>Led a <strong class="text-ivory font-medium">13-member multidisciplinary engineering team</strong> in designing and optimizing a fixed-wing UAV across aerodynamics, structural integrity, flight stability, and payload efficiency.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-goldLight font-mono mt-0.5">&#9656;</span>
+                <span>Achieved <strong class="text-ivory font-medium">9th Place in Design</strong> and <strong class="text-ivory font-medium">11th Overall</strong> globally against international university aerospace teams.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. ENGINEERING PROJECTS (FILTERABLE + MODAL + METALLIC GOLD SVGs)     -->
+  <!-- ===================================================================== -->
+  <section id="projects" class="py-20 sm:py-24 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-goldPure mb-2">Technical Portfolio</p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-ivory">Engineering Projects</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="filter-tabs" class="flex flex-wrap gap-2">
+          <button data-filter="all"
+                  class="filter-btn btn-gold px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-bold">
+            All
+          </button>
+          <button data-filter="cfd-propulsion"
+                  class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-medium bg-carbon text-slateWarm hover:text-goldLight border border-[rgba(212,175,55,0.22)] transition-colors">
+            CFD &amp; Propulsion
+          </button>
+          <button data-filter="structures-aeroelasticity"
+                  class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-medium bg-carbon text-slateWarm hover:text-goldLight border border-[rgba(212,175,55,0.22)] transition-colors">
+            Structures &amp; Aeroelasticity
+          </button>
+          <button data-filter="uav-design"
+                  class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-medium bg-carbon text-slateWarm hover:text-goldLight border border-[rgba(212,175,55,0.22)] transition-colors">
+            UAV Design
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. TECHNICAL SKILLS & PROFICIENCIES                                   -->
+  <!-- ===================================================================== -->
+  <section id="skills" class="py-20 sm:py-24 bg-void">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-goldPure mb-2">Core Competencies</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-ivory">Technical Skills &amp; Proficiencies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- CAD & Manufacturing -->
+        <div class="metal-card rounded-xl p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure pb-3 mb-5 border-b border-[rgba(212,175,55,0.18)]">
+            01 // CAD &amp; Manufacturing
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">CATIA V5 (Certified)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">AutoCAD (Drafting &amp; Design)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">Entry-Level CAM &amp; G-Code</span>
+          </div>
+        </div>
+
+        <!-- Simulation & Analysis -->
+        <div class="metal-card rounded-xl p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure pb-3 mb-5 border-b border-[rgba(212,175,55,0.18)]">
+            02 // Simulation &amp; Analysis
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">Computational Fluid Dynamics (CFD)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">Finite Element Method (FEM / FEA)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">Static Aeroelastic Analysis</span>
+          </div>
+        </div>
+
+        <!-- Programming & Productivity -->
+        <div class="metal-card rounded-xl p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure pb-3 mb-5 border-b border-[rgba(212,175,55,0.18)]">
+            03 // Programming &amp; Tools
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">MATLAB (Foundational)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">Python (Foundational)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-void border border-[rgba(212,175,55,0.22)] text-sm text-ivory">MS Office (Word, PowerPoint, Excel)</span>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="metal-card rounded-xl p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure pb-3 mb-5 border-b border-[rgba(212,175,55,0.18)]">
+            04 // Languages
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-goldLight mb-1">Fluent</p>
+              <p class="text-ivory">English, Hindi, Urdu</p>
+            </div>
+            <div class="pt-2 border-t border-[rgba(212,175,55,0.14)]">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-goldLight mb-1">Basic</p>
+              <p class="text-slateWarm">Arabic, Spanish</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. PUBLICATIONS, CERTIFICATIONS & HONORS                              -->
+  <!-- ===================================================================== -->
+  <section id="honors" class="py-20 sm:py-24 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-goldPure mb-2">Recognition &amp; Credentials</p>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-ivory">Publications, Certifications &amp; Honors</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Column 1: Research Publications -->
+        <div class="metal-card rounded-xl p-6 flex flex-col">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure pb-3 mb-5 border-b border-[rgba(212,175,55,0.18)]">
+            Publications &amp; Conferences
+          </p>
+          <div class="space-y-5 flex-1">
+            <div>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded gold-pill">ICMSC 2023 &middot; SINGAPORE</span>
+              <h3 class="font-display text-base font-bold text-ivory mt-2">
+                6th International Conference on Mechanical, System and Control Engineering
+              </h3>
+              <p class="text-xs sm:text-sm text-slateWarm mt-1 leading-relaxed">
+                Certified international paper presenter for research on triangular cavities &amp; protrusions on a symmetrical NACA 0012 airfoil.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[rgba(212,175,55,0.15)]">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded gold-pill">ICUAV 2025</span>
+              <h3 class="font-display text-base font-bold text-ivory mt-2">
+                Supersonic Jet Decay Characteristics Manipulated by Rectangular Tabs
+              </h3>
+              <p class="text-xs sm:text-sm text-slateWarm mt-1 leading-relaxed">
+                Published undergraduate research thesis paper investigating axisymmetric supersonic jet mixing enhancement via rectangular tabs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Certifications -->
+        <div class="metal-card rounded-xl p-6 flex flex-col">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure pb-3 mb-5 border-b border-[rgba(212,175,55,0.18)]">
+            Certifications
+          </p>
+          <div class="space-y-4 flex-1">
+            <div class="p-4 rounded-lg bg-void border border-[rgba(212,175,55,0.18)]">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-goldLight">IELTS Academic</p>
+                <span class="font-mono text-[11px] text-slateWarm">Aug 2025</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ivory mt-1">Band 7.5 / 9.0 (CEFR C1)</h3>
+              <p class="text-xs text-slateWarm mt-1">Listening 8.5 &middot; Reading 8.0 &middot; Speaking 7.5 &middot; Writing 6.5</p>
+            </div>
+
+            <div class="p-4 rounded-lg bg-void border border-[rgba(212,175,55,0.18)]">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-goldLight">CATIA V5</p>
+                <span class="font-mono text-[11px] text-slateWarm">2024</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ivory mt-1">CATIA V5 Online Certification</h3>
+              <p class="text-xs text-slateWarm mt-1">Udemy &mdash; 3D solid modeling, surfacing, and assembly design.</p>
+            </div>
+
+            <div class="p-4 rounded-lg bg-void border border-[rgba(212,175,55,0.18)]">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-goldLight">IBM Certificate</p>
+                <span class="font-mono text-[11px] text-slateWarm">April 2025</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ivory mt-1">Generative AI: Prompt Engineering Basics</h3>
+              <p class="text-xs text-slateWarm mt-1">IBM Professional Certificate.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Honors & Athletics -->
+        <div class="metal-card rounded-xl p-6 flex flex-col">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-goldPure pb-3 mb-5 border-b border-[rgba(212,175,55,0.18)]">
+            Honors &amp; Co-Curriculars
+          </p>
+          <div class="space-y-5 flex-1">
+            <div class="p-4 rounded-lg bg-void border border-[rgba(212,175,55,0.22)]">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded gold-pill">1ST PLACE &middot; NATIONAL</span>
+              <h3 class="font-display text-base font-bold text-ivory mt-2">
+                AMC Antariksh — Aero Modelling (Consortium 2022)
+              </h3>
+              <p class="text-xs sm:text-sm text-slateWarm mt-1 leading-relaxed">
+                Secured 1st Place as Team Captain at the National Level Students&rsquo; Technical Fest.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-lg bg-void border border-[rgba(212,175,55,0.18)]">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-goldLight">Athletics &amp; Teamwork</span>
+              <h3 class="font-display text-base font-bold text-ivory mt-1">
+                College Football Team (2023 – 2025)
+              </h3>
+              <p class="text-xs sm:text-sm text-slateWarm mt-1 leading-relaxed">
+                2&times; Inter-Department Football Tournament Winner and 1&times; Runner-Up.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-hairline"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. CONTACT SECTION & MINIMAL FOOTER                                   -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-20 sm:py-24 bg-void">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-goldPure mb-2">Get In Touch</p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-ivory">Contact</h2>
+          <p class="text-sm sm:text-base text-slateWarm mt-2 max-w-xl">
+            Open to Aeronautical Engineering, Aerodynamics/CFD, Propulsion, and UAV Structural Design opportunities.
+          </p>
+        </div>
+
+        <a href="Abdullah_Yakoob_CV.pdf" download
+           class="btn-gold inline-flex items-center gap-2.5 px-5 py-3 rounded-lg font-display font-bold text-sm tracking-wide w-fit">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>Download CV (PDF)</span>
+        </a>
+      </div>
+
+      <!-- 4 Clean Contact Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- Email -->
+        <div class="metal-card rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-goldPure">Email</p>
+            <a href="mailto:abdullahyakoob2906@gmail.com"
+               class="text-sm font-medium text-ivory hover:text-goldLight truncate block mt-1.5 transition-colors">
+              abdullahyakoob2906@gmail.com
+            </a>
+          </div>
+          <button onclick="copyText('abdullahyakoob2906@gmail.com', 'Email copied!')"
+                  class="w-fit px-3 py-1 rounded bg-void hover:bg-goldPure/15 text-goldLight border border-[rgba(212,175,55,0.3)] text-xs font-mono transition-colors">
+            Copy Email
+          </button>
+        </div>
+
+        <!-- Phone -->
+        <div class="metal-card rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-goldPure">Phone</p>
+            <a href="tel:+918328413448"
+               class="text-sm font-medium text-ivory hover:text-goldLight block mt-1.5 transition-colors">
+              +91-8328413448
+            </a>
+          </div>
+          <button onclick="copyText('+91-8328413448', 'Phone copied!')"
+                  class="w-fit px-3 py-1 rounded bg-void hover:bg-goldPure/15 text-goldLight border border-[rgba(212,175,55,0.3)] text-xs font-mono transition-colors">
+            Copy Number
+          </button>
+        </div>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/abdullah-yakoob-393a7326b/" target="_blank" rel="noopener noreferrer"
+           class="metal-card rounded-xl p-5 flex flex-col justify-between gap-3 group">
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-goldPure">LinkedIn</p>
+            <p class="text-sm font-medium text-ivory group-hover:text-goldLight truncate mt-1.5 transition-colors">
+              abdullah-yakoob-393a7326b
+            </p>
+          </div>
+          <span class="font-mono text-xs text-slateWarm group-hover:text-goldLight transition-colors">Connect on LinkedIn &rarr;</span>
+        </a>
+
+        <!-- Location (No Coordinates) -->
+        <div class="metal-card rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-goldPure">Location</p>
+            <p class="text-sm font-medium text-ivory mt-1.5">Hyderabad, Telangana, India</p>
+          </div>
+          <span class="font-mono text-xs text-slateWarm">Available for Relocation</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer (No portfolio link, no coordinates) -->
+  <footer class="py-8 bg-void border-t border-[rgba(212,175,55,0.18)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="font-mono text-xs text-slateWarm tracking-wider">
+        &copy; 2026 Abdullah Yakoob &middot; Aeronautical Engineering
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE PROJECT DETAILS MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="bg-carbon w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl border border-[rgba(212,175,55,0.32)] max-h-[90vh] flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-[rgba(212,175,55,0.18)]">
+        <div>
+          <p id="modal-subtitle" class="font-mono text-xs text-goldPure uppercase tracking-widest mb-1"></p>
+          <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-ivory"></h3>
+        </div>
+        <button onclick="closeModal()" aria-label="Close modal"
+                class="p-2 rounded-lg text-slateWarm hover:text-goldLight hover:bg-void border border-transparent hover:border-[rgba(212,175,55,0.3)] transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+        <div id="modal-svg-container" class="w-full aspect-video rounded-xl overflow-hidden border border-[rgba(212,175,55,0.22)] bg-void"></div>
+        <p id="modal-summary" class="text-sm sm:text-base text-slateWarm leading-relaxed"></p>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-widest text-goldPure font-semibold mb-3">
+            Technical Highlights &amp; Outcomes
+          </h4>
+          <ul id="modal-bullets" class="space-y-2.5 text-sm text-slateWarm"></ul>
+        </div>
+        <div id="modal-tags" class="flex flex-wrap gap-2 pt-3 border-t border-[rgba(212,175,55,0.18)]"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-lg bg-carbon text-goldLight font-mono text-xs sm:text-sm shadow-2xl border border-[rgba(212,175,55,0.45)]">
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: METALLIC GOLD SVGs, FILTERING, MODAL & CLIPBOARD          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Bespoke Metallic Gold & Black Inline Technical SVG Schematics
+    const projectSVGs = {
+      'supersonic-tabs': `
+        <svg viewBox="0 0 480 270" class="w-full h-full bg-[#050507]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gold-plume" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FCF6BA" stop-opacity="0.72"/>
+              <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Supersonic Exhaust Plume -->
+          <path d="M 134 102 Q 280 82 456 68 L 456 202 Q 280 188 134 168 Z" fill="url(#gold-plume)"/>
+          <!-- Shear Layer Envelopes -->
+          <path d="M 134 102 Q 280 82 456 68" fill="none" stroke="#FCF6BA" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+          <path d="M 134 168 Q 280 188 456 202" fill="none" stroke="#FCF6BA" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+          <!-- Mach Shock Diamonds -->
+          <g fill="none" stroke="#FCF6BA" stroke-width="1.4" stroke-opacity="0.9">
+            <polygon points="142,135 184,112 226,135 184,158"/>
+            <polygon points="226,135 264,117 302,135 264,153"/>
+            <polygon points="302,135 336,122 370,135 336,148"/>
+            <polygon points="370,135 398,127 424,135 398,143" stroke-opacity="0.45"/>
+          </g>
+          <!-- Converging-Diverging Nozzle -->
+          <path d="M 24 76 L 88 106 L 134 96 L 134 174 L 88 164 L 24 194 Z" fill="#111116" stroke="#D4AF37" stroke-width="1.8"/>
+          <!-- Rectangular Tabs at Nozzle Exit -->
+          <rect x="130" y="96" width="8" height="17" fill="#FCF6BA"/>
+          <rect x="130" y="157" width="8" height="17" fill="#FCF6BA"/>
+          <!-- Centerline Axis -->
+          <line x1="20" y1="135" x2="462" y2="135" stroke="#D4AF37" stroke-dasharray="6 4" stroke-opacity="0.7"/>
+          <text x="240" y="252" text-anchor="middle" fill="#A39E93" font-family="JetBrains Mono, monospace" font-size="10">SUPERSONIC JET // RECTANGULAR TABS (AR 1.0, 1.5, 2.0)</text>
+        </svg>
+      `,
+      'sae-uav': `
+        <svg viewBox="0 0 480 270" class="w-full h-full bg-[#050507]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="gold-grid-uav" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#D4AF37" stroke-opacity="0.08" stroke-width="0.7"/>
+            </pattern>
+          </defs>
+          <rect width="480" height="270" fill="url(#gold-grid-uav)"/>
+          <!-- Span Dimension Line -->
+          <line x1="60" y1="48" x2="420" y2="48" stroke="#D4AF37" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line x1="60" y1="40" x2="60" y2="56" stroke="#D4AF37" stroke-width="1.4"/>
+          <line x1="420" y1="40" x2="420" y2="56" stroke="#D4AF37" stroke-width="1.4"/>
+          <text x="240" y="38" text-anchor="middle" fill="#FCF6BA" font-family="JetBrains Mono, monospace" font-size="9">FIXED-WING UAV ORTHOGRAPHIC PLANFORM</text>
+          <!-- Centerline -->
+          <line x1="240" y1="62" x2="240" y2="230" stroke="#D4AF37" stroke-opacity="0.3" stroke-dasharray="5 4"/>
+          <!-- UAV Airframe -->
+          <g fill="#111116" stroke="#FCF6BA" stroke-width="1.5">
+            <path d="M 60 124 L 222 100 L 258 100 L 420 124 L 420 142 L 258 136 L 222 136 L 60 142 Z"/>
+            <path d="M 230 72 Q 240 56 250 72 L 253 198 L 240 214 L 227 198 Z"/>
+            <path d="M 182 196 L 234 186 L 246 186 L 298 196 L 298 208 L 246 204 L 234 204 L 182 208 Z"/>
+          </g>
+          <!-- Internal Wing Ribs -->
+          <g stroke="#D4AF37" stroke-opacity="0.35" stroke-width="0.9">
+            <line x1="108" y1="117" x2="108" y2="140"/>
+            <line x1="154" y1="110" x2="154" y2="138"/>
+            <line x1="198" y1="104" x2="198" y2="137"/>
+            <line x1="282" y1="104" x2="282" y2="137"/>
+            <line x1="326" y1="110" x2="326" y2="138"/>
+            <line x1="372" y1="117" x2="372" y2="140"/>
+          </g>
+          <!-- CG Marker -->
+          <circle cx="240" cy="118" r="6" fill="none" stroke="#D4AF37" stroke-width="1.6"/>
+          <path d="M 240 112 L 240 124 M 234 118 L 246 118" stroke="#D4AF37" stroke-width="1.4"/>
+          <text x="240" y="252" text-anchor="middle" fill="#A39E93" font-family="JetBrains Mono, monospace" font-size="10">SAE AERO DESIGN EAST // 9TH IN DESIGN</text>
+        </svg>
+      `,
+      'wing-defects': `
+        <svg viewBox="0 0 480 270" class="w-full h-full bg-[#050507]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="defect-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FCF6BA" stop-opacity="0.85"/>
+              <stop offset="60%" stop-color="#D4AF37" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Wing Root Clamp -->
+          <rect x="44" y="76" width="14" height="116" fill="#111116" stroke="#D4AF37" stroke-width="1.6"/>
+          <!-- Undeformed Baseline Wing -->
+          <path d="M 58 124 L 414 134 L 414 152 L 58 162 Z" fill="none" stroke="#F5F2EB" stroke-opacity="0.25" stroke-dasharray="4 4" stroke-width="1.2"/>
+          <!-- Deflected Wing -->
+          <path d="M 58 124 Q 238 116 414 76 L 414 94 Q 238 142 58 162 Z" fill="#111116" stroke="#FCF6BA" stroke-width="1.7"/>
+          <!-- Stress Concentration / Defect Zone -->
+          <ellipse cx="218" cy="126" rx="28" ry="16" fill="url(#defect-glow)"/>
+          <!-- Neutral Axis Deflection Curve -->
+          <path d="M 58 143 Q 238 129 414 85" fill="none" stroke="#D4AF37" stroke-width="2.1"/>
+          <!-- Aerodynamic Load Vectors -->
+          <g stroke="#D4AF37" stroke-opacity="0.85" stroke-width="1.3" fill="none">
+            <path d="M 138 184 L 138 154 M 134 160 L 138 154 L 142 160"/>
+            <path d="M 224 176 L 224 138 M 220 144 L 224 138 L 228 144"/>
+            <path d="M 308 160 L 308 118 M 304 124 L 308 118 L 312 124"/>
+            <path d="M 388 144 L 388 98 M 384 104 L 388 98 L 392 104"/>
+          </g>
+          <text x="240" y="252" text-anchor="middle" fill="#A39E93" font-family="JetBrains Mono, monospace" font-size="10">STATIC AEROELASTIC WING DEFLECTION // PEGASUS</text>
+        </svg>
+      `,
+      'naca-cavity': `
+        <svg viewBox="0 0 480 270" class="w-full h-full bg-[#050507]" xmlns="http://www.w3.org/2000/svg">
+          <!-- Freestream Streamlines -->
+          <g fill="none" stroke="#F5F2EB" stroke-opacity="0.28" stroke-width="1.15">
+            <path d="M 20 66 Q 160 48 265 60 T 460 76"/>
+            <path d="M 20 94 Q 150 70 255 80 T 460 100"/>
+            <path d="M 20 176 Q 170 196 285 184 T 460 172"/>
+            <path d="M 20 204 Q 180 220 300 208 T 460 198"/>
+          </g>
+          <!-- Gold Vortex Trapping Streamline -->
+          <g fill="none" stroke="#D4AF37" stroke-width="1.65">
+            <path d="M 102 112 Q 168 90 222 100 C 236 102 246 116 232 118 C 218 120 226 100 250 100 Q 322 102 444 124"/>
+            <circle cx="234" cy="110" r="5" stroke="#FCF6BA" stroke-dasharray="2 2"/>
+          </g>
+          <!-- NACA 0012 Airfoil with Triangular Cavity -->
+          <path d="M 80 136 C 80 110, 152 96, 214 102 L 234 122 L 254 104 C 306 112, 362 124, 406 136 C 362 148, 296 164, 212 166 C 148 166, 80 158, 80 136 Z"
+                fill="#111116" stroke="#FCF6BA" stroke-width="1.8"/>
+          <!-- Chord Line -->
+          <line x1="80" y1="136" x2="406" y2="136" stroke="#D4AF37" stroke-opacity="0.32" stroke-dasharray="4 4"/>
+          <text x="240" y="252" text-anchor="middle" fill="#A39E93" font-family="JetBrains Mono, monospace" font-size="10">NACA 0012 // TRIANGULAR CAVITY &amp; PROTRUSION (ICMSC 2023)</text>
+        </svg>
+      `,
+      'bwb-model': `
+        <svg viewBox="0 0 480 270" class="w-full h-full bg-[#050507]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bwb-gold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FCF6BA" stop-opacity="0.72"/>
+              <stop offset="65%" stop-color="#D4AF37" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#111116" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Blended Wing Body Planform -->
+          <path d="M 240 38 C 268 56, 292 86, 426 172 L 416 192 L 296 160 C 274 176, 256 186, 240 188 C 224 186, 206 176, 184 160 L 64 192 L 54 172 C 188 86, 212 56, 240 38 Z"
+                fill="#111116" stroke="#FCF6BA" stroke-width="1.7"/>
+          <!-- Structural Load Distribution Glow -->
+          <ellipse cx="195" cy="136" rx="34" ry="20" fill="url(#bwb-gold)"/>
+          <ellipse cx="285" cy="136" rx="34" ry="20" fill="url(#bwb-gold)"/>
+          <!-- Internal Spar Lattice -->
+          <g stroke="#D4AF37" stroke-opacity="0.38" stroke-width="1">
+            <line x1="240" y1="38" x2="240" y2="188"/>
+            <line x1="200" y1="76" x2="200" y2="166"/>
+            <line x1="280" y1="76" x2="280" y2="166"/>
+            <line x1="152" y1="110" x2="152" y2="168"/>
+            <line x1="328" y1="110" x2="328" y2="168"/>
+            <line x1="140" y1="140" x2="340" y2="140"/>
+          </g>
+          <!-- Transverse Load Vectors -->
+          <g stroke="#FCF6BA" stroke-width="1.5" fill="none">
+            <path d="M 122 86 L 122 126 M 117 119 L 122 126 L 127 119"/>
+            <path d="M 358 86 L 358 126 M 353 119 L 358 126 L 363 119"/>
+          </g>
+          <text x="240" y="252" text-anchor="middle" fill="#A39E93" font-family="JetBrains Mono, monospace" font-size="10">BLENDED WING BODY // TRANSVERSE WING LOADING</text>
+        </svg>
+      `
+    };
+
+    // 5 Core Engineering Projects (Exact CV Data)
+    const projects = [
+      {
+        id: 'supersonic-tabs',
+        title: 'Supersonic Jet Decay Characteristics Manipulated by Rectangular Tabs',
+        subtitle: 'B.Tech Major Project · Aug 2024 – May 2025',
+        categories: ['cfd-propulsion'],
+        shortDesc: 'Detailed numerical CFD analysis investigating rectangular tabs (aspect ratios 1.0, 1.5, and 2.0) integrated into an axisymmetric supersonic jet to enhance jet mixing efficiency. Published in ICUAV 2025.',
+        tags: ['CFD', 'Supersonic Propulsion', 'ICUAV 2025'],
+        details: [
+          'Conducted comprehensive numerical CFD simulations of an axisymmetric supersonic jet manipulated by rectangular vortex-generating tabs.',
+          'Evaluated three distinct tab aspect ratios (AR 1.0, 1.5, and 2.0) to quantify shock-cell weakening and potential core length reduction.',
+          'Demonstrated measurable improvements in supersonic jet mixing efficiency relative to an uncontrolled baseline nozzle.',
+          'Published research findings in ICUAV 2025 under the supervision of Dr. G. Sravanthi.'
+        ]
+      },
+      {
+        id: 'sae-uav',
+        title: 'Fixed-Wing UAV Design — SAE Aero Design East',
+        subtitle: 'Design Lead · Aug 2023 – Mar 2024',
+        categories: ['uav-design', 'structures-aeroelasticity'],
+        shortDesc: 'End-to-end aerodynamic, structural, and stability optimization of a competition fixed-wing UAV for high payload efficiency, securing 9th in Design and 11th Overall globally.',
+        tags: ['CATIA V5', 'UAV Design', '9th Globally'],
+        details: [
+          'Led a 13-member multidisciplinary engineering team (Team IARE LAKSHYA) for SAE Aero Design East.',
+          'Directed aerodynamic sizing, structural integrity verification, flight stability analysis, and payload-to-weight optimization.',
+          'Achieved 9th Place in Design and 11th Overall globally among international university teams.'
+        ]
+      },
+      {
+        id: 'wing-defects',
+        title: 'Aerodynamics of Wing with Structural Defects (Static Aeroelastic Response)',
+        subtitle: 'Pegasus Aerospace Systems Internship · Jan 2025 – Feb 2025',
+        categories: ['structures-aeroelasticity', 'cfd-propulsion'],
+        shortDesc: 'CFD and MATLAB analysis evaluating how localized structural defects alter wing stiffness, load-carrying capacity, and static aeroelastic deformation under flight loads for flight safety.',
+        tags: ['CFD', 'MATLAB', 'Static Aeroelasticity'],
+        details: [
+          'Executed during the Research Division Internship at Pegasus Aerospace Systems (Erode, Tamil Nadu).',
+          'Combined CFD aerodynamic load distributions with MATLAB structural modeling to simulate static aeroelastic wing response.',
+          'Assessed how localized structural defects degrade wing stiffness and load-carrying capacity to inform flight safety margins.'
+        ]
+      },
+      {
+        id: 'naca-cavity',
+        title: 'Triangular Cavity & Protrusion on a Symmetrical Airfoil (NACA 0012)',
+        subtitle: 'Academic Research · Mar 2023 – Aug 2023',
+        categories: ['cfd-propulsion'],
+        shortDesc: 'Evaluated triangular surface cavities (grooves/dimples) and protrusions across chord locations and angles of attack at low-to-moderate Reynolds numbers. Accepted at NTU & presented at ICMSC 2023 (Singapore).',
+        tags: ['CFD', 'NACA 0012', 'ICMSC 2023'],
+        details: [
+          'Investigated passive aerodynamic flow control using triangular surface cavities (grooves/dimples) and protrusions on a symmetrical NACA 0012 airfoil.',
+          'Analyzed aerodynamic performance across multiple chord locations and angles of attack at low-to-moderate Reynolds numbers.',
+          'Accepted at Nanyang Technological University and presented internationally at ICMSC 2023 in Singapore.'
+        ]
+      },
+      {
+        id: 'bwb-model',
+        title: 'Design & Model Analysis of a Blended Wing Body (BWB)',
+        subtitle: 'Academic Project · Sep 2022 – Feb 2023',
+        categories: ['structures-aeroelasticity'],
+        shortDesc: 'Modeled a Blended Wing Body aircraft configuration and analyzed transverse aerodynamic wing loading vertical to the longitudinal plane to evaluate structural efficiency.',
+        tags: ['CATIA V5', 'FEM / FEA', 'BWB Airframe'],
+        details: [
+          'Modeled a Blended Wing Body (BWB) aircraft configuration to explore next-generation integrated airframe geometry.',
+          'Analyzed transverse aerodynamic wing loading vertical to the longitudinal plane to assess structural load paths and efficiency.'
+        ]
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projects-grid');
+
+    // Render Project Cards
+    function renderProjects(filter = 'all') {
+      projectsGrid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? projects
+        : projects.filter(p => p.categories.includes(filter));
+
+      filtered.forEach(project => {
+        const card = document.createElement('article');
+        card.className = 'metal-card rounded-xl overflow-hidden flex flex-col cursor-pointer group';
+        card.setAttribute('onclick', `openModal('${project.id}')`);
+
+        card.innerHTML = `
+          <div class="aspect-video w-full bg-void border-b border-[rgba(212,175,55,0.2)] overflow-hidden">
+            <div class="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
+              ${projectSVGs[project.id]}
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <p class="font-mono text-[11px] text-goldPure uppercase tracking-wider mb-1.5">${project.subtitle}</p>
+            <h3 class="font-display text-lg font-bold text-ivory leading-snug mb-2.5 group-hover:text-goldLight transition-colors">
+              ${project.title}
+            </h3>
+            <p class="text-sm text-slateWarm leading-relaxed mb-5 flex-1">
+              ${project.shortDesc}
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${project.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded bg-void border border-[rgba(212,175,55,0.22)] text-[11px] font-mono text-ivory/90">${tag}</span>
+              `).join('')}
+            </div>
+            <div class="pt-3 border-t border-[rgba(212,175,55,0.16)] flex items-center justify-between text-xs font-mono text-goldLight">
+              <span>VIEW TECHNICAL DETAILS</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    // Filter Tab Interactions
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('btn-gold', 'font-bold');
+          b.classList.add('bg-carbon', 'text-slateWarm', 'border', 'border-[rgba(212,175,55,0.22)]', 'font-medium');
+        });
+        btn.classList.remove('bg-carbon', 'text-slateWarm', 'border', 'border-[rgba(212,175,55,0.22)]', 'font-medium');
+        btn.classList.add('btn-gold', 'font-bold');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal Open / Close
+    const modal = document.getElementById('project-modal');
+    function openModal(projectId) {
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-subtitle').textContent = project.subtitle;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-svg-container').innerHTML = projectSVGs[project.id];
+      document.getElementById('modal-summary').textContent = project.shortDesc;
+      document.getElementById('modal-bullets').innerHTML = project.details
+        .map(item => `<li class="flex items-start gap-2.5"><span class="text-goldLight font-mono mt-0.5">&#9656;</span><span>${item}</span></li>`)
+        .join('');
+      document.getElementById('modal-tags').innerHTML = project.tags
+        .map(tag => `<span class="px-2.5 py-1 rounded gold-pill text-xs font-mono">${tag}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // iFrame-Safe Clipboard Copy Helper
+    function copyText(text, message) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(input);
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Initial Render
+    renderProjects('all');
+  </script>
+</body>
+</html>
