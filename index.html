@@ -3,1083 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abdullah Yakoob | Aeronautical Engineer</title>
+  <title>Abdullah Yakoob · Aeronautical Engineer</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-primary: #0A0F1D;
-      --bg-secondary: #0F172A;
-      --bg-card: #131C31;
-      --bg-card-hover: #18233D;
-      --accent: #87CEEB;
-      --accent-soft: rgba(135, 206, 235, 0.14);
-      --accent-border: rgba(135, 206, 235, 0.28);
-      --silver: #E2E8F0;
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --border-subtle: rgba(226, 232, 240, 0.10);
-      --grid-line: rgba(135, 206, 235, 0.045);
-    }
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      line-height: 1.65;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 48px 48px;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(10, 15, 29, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-
-    .brand {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-main);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    nav {
-      display: flex;
-      gap: 26px;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    .nav-cta {
-      padding: 8px 16px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent) !important;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem !important;
-      border-radius: 4px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--accent);
-      color: var(--bg-primary) !important;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 88px 0 72px;
-      border-bottom: 1px solid var(--border-subtle);
-      position: relative;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      padding: 6px 12px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-soft);
-      border-radius: 3px;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 5.5vw, 4rem);
-      line-height: 1.08;
-      font-weight: 700;
-      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 55%, #87CEEB 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 18px;
-    }
-
-    .hero-subtitle {
-      font-size: 1.15rem;
-      color: var(--silver);
-      max-width: 720px;
-      margin-bottom: 28px;
-      font-weight: 400;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-
-    .pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--silver);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      border-radius: 4px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #87CEEB 0%, #60B2D8 100%);
-      color: #070B16;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 12px 24px;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(135, 206, 235, 0.28);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--silver);
-      border: 1px solid var(--border-subtle);
-      font-weight: 500;
-      font-size: 0.9rem;
-      padding: 12px 24px;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Metrics Strip */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-top: 52px;
-    }
-
-    .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-top: 2px solid var(--accent-border);
-      padding: 20px;
-      border-radius: 6px;
-    }
-
-    .metric-value {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .metric-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Sections */
-    section {
-      padding: 76px 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .section-header {
-      margin-bottom: 40px;
-    }
-
-    .section-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
-      color: var(--text-main);
-    }
-
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 26px;
-      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
-    }
-
-    .card:hover {
-      border-color: var(--accent-border);
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      color: var(--text-main);
-    }
-
-    .card-org {
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .card-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      padding: 3px 8px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 3px;
-    }
-
-    .bullet-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: var(--silver);
-      font-size: 0.92rem;
-    }
-
-    .bullet-list li {
-      position: relative;
-      padding-left: 16px;
-    }
-
-    .bullet-list li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    /* Filter Tabs */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .filter-btn {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      padding: 8px 16px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Project Cards */
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
-
-    .project-visual {
-      background: #070C18;
-      border-bottom: 1px solid var(--border-subtle);
-      height: 185px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      position: relative;
-    }
-
-    .project-visual svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .project-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .project-cat {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 8px;
-    }
-
-    .project-body h3 {
-      font-size: 1.1rem;
-      margin-bottom: 10px;
-      color: var(--text-main);
-    }
-
-    .project-body p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      flex-grow: 1;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--silver);
-      background: rgba(135, 206, 235, 0.08);
-      border: 1px solid rgba(135, 206, 235, 0.2);
-      padding: 3px 8px;
-      border-radius: 3px;
-    }
-
-    /* Coursework Grid */
-    .course-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    /* Skills */
-    .skill-group h3 {
-      font-size: 1rem;
-      color: var(--accent);
-      margin-bottom: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 16, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--bg-secondary);
-      border: 1px solid var(--accent-border);
-      border-radius: 8px;
-      max-width: 680px;
-      width: 100%;
-      padding: 32px;
-      position: relative;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--silver);
-      width: 34px;
-      height: 34px;
-      border-radius: 4px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .modal-close:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Footer */
-    footer {
-      padding: 40px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-
-    @media (max-width: 720px) {
-      nav {
-        display: none;
-      }
-      .hero {
-        padding: 56px 0 48px;
-      }
-      section {
-        padding: 52px 0;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        ABDULLAH YAKOOB
-      </a>
-      <nav>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#honors">Publications &amp; Honors</a>
-        <a href="Abdullah_Yakoob_CV.pdf" target="_blank" class="nav-cta">DOWNLOAD CV</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-eyebrow">Aeronautical Engineering Portfolio</div>
-        <h1>Abdullah Yakoob</h1>
-        <p class="hero-subtitle">
-          Aeronautical Engineering graduate specializing in aerodynamic design, structural analysis, CFD simulation, and precision CAD modeling for UAVs, propulsion systems, and airframe structures.
-        </p>
-
-        <div class="hero-meta">
-          <span class="pill">CATIA V5</span>
-          <span class="pill">SolidWorks</span>
-          <span class="pill">ANSYS CFD / FEA</span>
-          <span class="pill">MATLAB &amp; XFLR5</span>
-          <span class="pill">Hyderabad, India</span>
-        </div>
-
-        <div class="hero-actions">
-          <a href="Abdullah_Yakoob_CV.pdf" target="_blank" class="btn-primary">Download Resume (PDF)</a>
-          <a href="#projects" class="btn-secondary">Explore Engineering Projects</a>
-          <a href="#contact" class="btn-secondary">Contact</a>
-        </div>
-
-        <div class="metrics">
-          <div class="metric-card">
-            <div class="metric-value">9th Globally</div>
-            <div class="metric-label">SAE Aero Design East — Design Lead</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">1st Place</div>
-            <div class="metric-label">AMC Antariksh Technical Competition</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">2 Papers</div>
-            <div class="metric-label">ICMSC 2023 &amp; ICUAV 2025 Conferences</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">IELTS 7.5</div>
-            <div class="metric-label">Academic Band Score (CEFR C1)</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Leadership -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">01 // Industry &amp; Leadership</span>
-          <h2 class="section-title">Aerospace Experience</h2>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-top">
-              <div>
-                <h3 class="card-title">Research Division Intern</h3>
-                <div class="card-org">Pegasus Aerospace Systems</div>
-              </div>
-              <span class="card-date">Internship</span>
-            </div>
-            <ul class="bullet-list">
-              <li>Executed high-fidelity CFD simulations to evaluate aerodynamic performance, pressure distributions, and lift-to-drag characteristics across flight regimes.</li>
-              <li>Developed MATLAB analytical routines to validate aerodynamic coefficients and support iterative wing configuration sizing.</li>
-              <li>Conducted aircraft wing structural evaluations to assess load paths, deflection limits, and safety margins under operational flight loads.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-top">
-              <div>
-                <h3 class="card-title">Design Lead — Fixed-Wing UAV</h3>
-                <div class="card-org">SAE Aero Design East (Team IARE LAKSHYA)</div>
-              </div>
-              <span class="card-date">9th Globally</span>
-            </div>
-            <ul class="bullet-list">
-              <li>Led end-to-end aerodynamic design, airframe sizing, and CAD assembly for an international fixed-wing UAV competition aircraft.</li>
-              <li>Performed structural integrity evaluations and weight-optimization trade studies across wing spars, ribs, and fuselage mounts.</li>
-              <li>Directed static and dynamic flight stability analysis using XFLR5 and analytical models, guiding the team to a 9th-place global finish.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engineering Projects -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">02 // Technical Dossier</span>
-          <h2 class="section-title">Selected Engineering Projects</h2>
-        </div>
-
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="uav">UAV &amp; Flight Design</button>
-          <button class="filter-btn" data-filter="cfd">CFD &amp; Propulsion</button>
-          <button class="filter-btn" data-filter="structures">Structures &amp; CAD</button>
-        </div>
-
-        <div class="grid-3" id="projectGrid">
-          <!-- Project 1 -->
-          <article class="project-card" data-category="uav" data-project="uav">
-            <div class="project-visual">
-              <svg viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#87CEEB" stroke-opacity="0.25" stroke-width="0.7">
-                  <line x1="20" y1="85" x2="340" y2="85" stroke-dasharray="4 4"/>
-                  <line x1="180" y1="15" x2="180" y2="155" stroke-dasharray="4 4"/>
-                </g>
-                <path d="M180 28 L194 62 L322 76 L322 92 L194 94 L188 134 L224 146 L224 154 L180 148 L136 154 L136 146 L172 134 L166 94 L38 92 L38 76 L166 62 Z" stroke="#87CEEB" stroke-width="1.6" fill="rgba(135,206,235,0.08)"/>
-                <line x1="70" y1="76" x2="70" y2="92" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.6"/>
-                <line x1="115" y1="71" x2="115" y2="93" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.6"/>
-                <line x1="245" y1="71" x2="245" y2="93" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.6"/>
-                <line x1="290" y1="76" x2="290" y2="92" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.6"/>
-                <text x="16" y="24" fill="#87CEEB" font-family="JetBrains Mono" font-size="9">FIG 01 // SAE FIXED-WING UAV</text>
-                <text x="260" y="158" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">RANK: 9TH GLOBAL</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <span class="project-cat">UAV Design &amp; Stability</span>
-              <h3>SAE Aero Design East Fixed-Wing UAV</h3>
-              <p>Complete aerodynamic configuration, structural layout, and longitudinal/lateral stability validation for Team IARE LAKSHYA's competition UAV.</p>
-              <div class="tag-row">
-                <span class="tag">CATIA V5</span>
-                <span class="tag">XFLR5</span>
-                <span class="tag">ANSYS</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2 -->
-          <article class="project-card" data-category="cfd" data-project="nozzle">
-            <div class="project-visual">
-              <svg viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M36 45 L110 62 L175 46 L175 124 L110 108 L36 125 Z" stroke="#E2E8F0" stroke-width="1.6" fill="rgba(226,232,240,0.06)"/>
-                <rect x="171" y="46" width="8" height="16" fill="#87CEEB"/>
-                <rect x="171" y="108" width="8" height="16" fill="#87CEEB"/>
-                <path d="M179 54 Q230 68 275 56 Q305 68 334 62" stroke="#87CEEB" stroke-width="1.5" fill="none"/>
-                <path d="M179 85 L334 85" stroke="#87CEEB" stroke-width="1.2" stroke-dasharray="6 4"/>
-                <path d="M179 116 Q230 102 275 114 Q305 102 334 108" stroke="#87CEEB" stroke-width="1.5" fill="none"/>
-                <polygon points="179,85 212,67 245,85 212,103" stroke="#87CEEB" stroke-opacity="0.7" fill="rgba(135,206,235,0.12)"/>
-                <polygon points="245,85 275,71 305,85 275,99" stroke="#87CEEB" stroke-opacity="0.5" fill="rgba(135,206,235,0.08)"/>
-                <text x="16" y="24" fill="#87CEEB" font-family="JetBrains Mono" font-size="9">FIG 02 // RECTANGULAR NOZZLE TABS</text>
-                <text x="242" y="158" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">SUPERSONIC CFD</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <span class="project-cat">Propulsion &amp; CFD</span>
-              <h3>Computational Analysis of Rectangular Tabs at Nozzle Outlets</h3>
-              <p>Undergraduate thesis investigating supersonic jet mixing enhancement, shock-cell attenuation, and core length reduction using outlet tabs.</p>
-              <div class="tag-row">
-                <span class="tag">ANSYS Fluent</span>
-                <span class="tag">Gas Dynamics</span>
-                <span class="tag">CFD</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="project-card" data-category="structures" data-project="bwb">
-            <div class="project-visual">
-              <svg viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M180 32 C208 42 238 66 324 106 L316 122 L236 108 C210 120 150 120 124 108 L44 122 L36 106 C122 66 152 42 180 32 Z" stroke="#87CEEB" stroke-width="1.6" fill="rgba(135,206,235,0.09)"/>
-                <polygon points="150,76 180,62 210,76" stroke="#E2E8F0" stroke-width="1.2" fill="rgba(226,232,240,0.1)"/>
-                <polygon points="118,92 146,80 146,102" stroke="#87CEEB" stroke-width="1" fill="none"/>
-                <polygon points="242,92 214,80 214,102" stroke="#87CEEB" stroke-width="1" fill="none"/>
-                <line x1="78" y1="98" x2="282" y2="98" stroke="#E2E8F0" stroke-opacity="0.35" stroke-dasharray="3 3"/>
-                <text x="16" y="24" fill="#87CEEB" font-family="JetBrains Mono" font-size="9">FIG 03 // BWB TRANSVERSE LOADING</text>
-                <text x="248" y="158" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">FEA STRUCTURAL</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <span class="project-cat">Aerospace Structures</span>
-              <h3>Triangular Cavity Transverse Wing Loading on a Blended Wing Body</h3>
-              <p>Structural evaluation of triangular cavity cutouts under transverse wing loading to balance airframe stiffness, stress distribution, and mass.</p>
-              <div class="tag-row">
-                <span class="tag">ANSYS FEA</span>
-                <span class="tag">BWB Airframe</span>
-                <span class="tag">Stress Analysis</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4 -->
-          <article class="project-card" data-category="cfd" data-project="pegasus">
-            <div class="project-visual">
-              <svg viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M52 94 C105 58 210 62 308 96 C230 106 115 110 52 94 Z" stroke="#87CEEB" stroke-width="1.8" fill="rgba(135,206,235,0.12)"/>
-                <path d="M30 74 C105 40 215 44 330 74" stroke="#E2E8F0" stroke-opacity="0.55" stroke-width="1"/>
-                <path d="M30 56 C110 28 215 32 330 58" stroke="#87CEEB" stroke-opacity="0.4" stroke-width="1"/>
-                <path d="M30 116 C115 126 220 124 330 114" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1"/>
-                <line x1="112" y1="68" x2="112" y2="104" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 2"/>
-                <line x1="185" y1="68" x2="185" y2="105" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 2"/>
-                <text x="16" y="24" fill="#87CEEB" font-family="JetBrains Mono" font-size="9">FIG 04 // AIRFOIL CFD &amp; WING EVAL</text>
-                <text x="234" y="158" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">PEGASUS R&amp;D INTERN</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <span class="project-cat">Aerodynamics &amp; Structures</span>
-              <h3>Aircraft Wing Structural &amp; CFD Performance Evaluation</h3>
-              <p>Coupled aerodynamic flow studies, MATLAB performance scripts, and wing structural integrity assessments completed at Pegasus Aerospace Systems.</p>
-              <div class="tag-row">
-                <span class="tag">ANSYS</span>
-                <span class="tag">MATLAB</span>
-                <span class="tag">Wing Structures</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 5 -->
-          <article class="project-card" data-category="structures" data-project="cad">
-            <div class="project-visual">
-              <svg viewBox="0 0 360 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="64" y="44" width="112" height="82" stroke="#87CEEB" stroke-width="1.5" fill="rgba(135,206,235,0.06)"/>
-                <circle cx="120" cy="85" r="24" stroke="#E2E8F0" stroke-width="1.4"/>
-                <circle cx="120" cy="85" r="10" stroke="#87CEEB" stroke-width="1" stroke-dasharray="3 3"/>
-                <polygon points="214,56 286,44 306,86 286,126 214,114" stroke="#87CEEB" stroke-width="1.5" fill="rgba(135,206,235,0.08)"/>
-                <line x1="214" y1="85" x2="306" y2="85" stroke="#E2E8F0" stroke-opacity="0.45" stroke-dasharray="4 3"/>
-                <line x1="64" y1="138" x2="176" y2="138" stroke="#94A3B8" stroke-width="0.9"/>
-                <text x="16" y="24" fill="#87CEEB" font-family="JetBrains Mono" font-size="9">FIG 05 // ORTHOGRAPHIC 3D CAD</text>
-                <text x="234" y="158" fill="#94A3B8" font-family="JetBrains Mono" font-size="8">CATIA V5 &amp; SOLIDWORKS</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <span class="project-cat">Mechanical Design &amp; CAD</span>
-              <h3>Precision 3D Part Modeling &amp; Orthographic Assemblies</h3>
-              <p>Parametric solid modeling, multi-part aerospace assemblies, and drafting translated from complex 2D orthographic engineering drawings.</p>
-              <div class="tag-row">
-                <span class="tag">CATIA V5</span>
-                <span class="tag">SolidWorks</span>
-                <span class="tag">GD&amp;T</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">03 // Academic Background</span>
-          <h2 class="section-title">Education &amp; Core Coursework</h2>
-        </div>
-
-        <div class="card" style="margin-bottom: 24px;">
-          <div class="card-top">
-            <div>
-              <h3 class="card-title">Bachelor of Technology (B.Tech) in Aeronautical Engineering</h3>
-              <div class="card-org">Institute of Aeronautical Engineering (IARE) — JNTUH, Hyderabad</div>
-            </div>
-            <span class="card-date">Graduated Aug 2025</span>
-          </div>
-          <ul class="bullet-list">
-            <li><strong>Academic Standing:</strong> CGPA 6.38 / 10.0 &nbsp;|&nbsp; 160 Credits Completed</li>
-            <li><strong>Undergraduate Thesis:</strong> <em>Computational Analysis of Rectangular Tabs at Nozzle Outlets</em> — Supervised by Dr. G. Sravanthi</li>
-          </ul>
-          <div class="course-grid">
-            <span class="tag">Aerodynamics</span>
-            <span class="tag">Aircraft Structures</span>
-            <span class="tag">Aerospace Propulsion</span>
-            <span class="tag">Flight Mechanics</span>
-            <span class="tag">Computational Fluid Dynamics</span>
-            <span class="tag">Finite Element Analysis</span>
-            <span class="tag">Aircraft Design</span>
-            <span class="tag">Gas Dynamics</span>
-            <span class="tag">Composite Materials</span>
-            <span class="tag">Avionics &amp; Control Systems</span>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-top">
-              <h3 class="card-title">Intermediate (Class XII — MPC)</h3>
-              <span class="card-date">88%</span>
-            </div>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Mathematics, Physics, and Chemistry foundation with distinction.</p>
-          </div>
-          <div class="card">
-            <div class="card-top">
-              <h3 class="card-title">Secondary School (Class X)</h3>
-              <span class="card-date">83%</span>
-            </div>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Strong academic grounding in sciences and technical mathematics.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">04 // Technical Stack</span>
-          <h2 class="section-title">Engineering Tools &amp; Competencies</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="card skill-group">
-            <h3>CAD &amp; Mechanical Design</h3>
-            <div class="tag-row">
-              <span class="tag">CATIA V5</span>
-              <span class="tag">SolidWorks</span>
-              <span class="tag">3D Part Modeling</span>
-              <span class="tag">Assembly Design</span>
-              <span class="tag">Orthographic Drafting</span>
-              <span class="tag">GD&amp;T Fundamentals</span>
-            </div>
-          </div>
-
-          <div class="card skill-group">
-            <h3>Simulation &amp; Analysis</h3>
-            <div class="tag-row">
-              <span class="tag">ANSYS Fluent (CFD)</span>
-              <span class="tag">ANSYS Mechanical (FEA)</span>
-              <span class="tag">XFLR5</span>
-              <span class="tag">Structural Integrity</span>
-              <span class="tag">Flight Stability</span>
-              <span class="tag">Supersonic Nozzle Flow</span>
-            </div>
-          </div>
-
-          <div class="card skill-group">
-            <h3>Computing &amp; Core</h3>
-            <div class="tag-row">
-              <span class="tag">MATLAB</span>
-              <span class="tag">Python</span>
-              <span class="tag">Aerodynamic Sizing</span>
-              <span class="tag">Technical Documentation</span>
-              <span class="tag">UAV Airframe Design</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Publications, Certifications & Honors -->
-    <section id="honors">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">05 // Recognition</span>
-          <h2 class="section-title">Publications, Certifications &amp; Honors</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3 class="card-title" style="margin-bottom: 14px;">Publications</h3>
-            <ul class="bullet-list">
-              <li><strong>ICMSC 2023:</strong> International Conference on Materials Science &amp; Computational Engineering research contribution.</li>
-              <li><strong>ICUAV 2025:</strong> International Conference on Unmanned Aerial Vehicles technical publication.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title" style="margin-bottom: 14px;">Certifications &amp; Scores</h3>
-            <ul class="bullet-list">
-              <li><strong>CATIA V5</strong> — Certified 3D Modeling &amp; Aerospace CAD Proficiency.</li>
-              <li><strong>IBM Generative AI</strong> — Professional Technical Certification.</li>
-              <li><strong>IELTS Academic</strong> — Overall Band 7.5.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title" style="margin-bottom: 14px;">Honors &amp; Athletics</h3>
-            <ul class="bullet-list">
-              <li><strong>SAE Aero Design East:</strong> 9th Globally as Design Lead (Team IARE LAKSHYA).</li>
-              <li><strong>AMC Antariksh:</strong> 1st Place Winner in aerospace technical competition.</li>
-              <li><strong>Football Honors:</strong> Competitive collegiate athletics &amp; team leadership recognition.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" style="border-bottom: none;">
-      <div class="container">
-        <div class="card" style="text-align: center; padding: 44px 28px;">
-          <span class="section-tag">06 // Get In Touch</span>
-          <h2 class="section-title" style="margin-bottom: 14px;">Open to Aerospace &amp; Mechanical Design Roles</h2>
-          <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 28px;">
-            Based in Hyderabad, India. Available for entry-level Aeronautical, Mechanical Design, CFD/FEA, and Aerospace Manufacturing opportunities.
-          </p>
-          <div class="hero-actions" style="justify-content: center;">
-            <a href="Abdullah_Yakoob_CV.pdf" target="_blank" class="btn-primary">Download Full Resume (PDF)</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 Abdullah Yakoob &mdash; Aeronautical Engineering Portfolio</p>
-    </div>
-  </footer>
-
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="projectModal">
-    <div class="modal">
-      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
-      <span class="section-tag" id="modalCat"></span>
-      <h2 class="section-title" id="modalTitle" style="font-size: 1.5rem; margin-bottom: 14px;"></h2>
-      <p id="modalDesc" style="color: var(--silver); margin-bottom: 18px;"></p>
-      <ul class="bullet-list" id="modalBullets" style="margin-bottom: 20px;"></ul>
-      <div class="tag-row" id="modalTags"></div>
-    </div>
-  </div>
-
+  <!-- Tailwind Custom Theme -->
   <script>
-    const projectDetails = {
-      uav: {
-        cat: "UAV Design & Flight Stability",
-        title: "SAE Aero Design East — Fixed-Wing UAV (9th Globally)",
-        desc: "Served as Design Lead for Team IARE LAKSHYA, overseeing aerodynamic sizing, structural integrity, and stability analysis for a heavy-lift fixed-wing competition UAV.",
-        bullets: [
-          "Selected and optimized airfoil geometry and wing planform in XFLR5 to maximize payload fraction under competition takeoff constraints.",
-          "Engineered complete 3D airframe assembly in CATIA V5 with lightweight rib-and-spar load paths.",
-          "Verified static margin, control surface authority, and structural safety factors prior to flight testing."
-        ],
-        tags: ["CATIA V5", "XFLR5", "ANSYS", "Flight Stability", "Design Lead"]
-      },
-      nozzle: {
-        cat: "Propulsion & Supersonic CFD",
-        title: "Computational Analysis of Rectangular Tabs at Nozzle Outlets",
-        desc: "B.Tech thesis supervised by Dr. G. Sravanthi examining passive jet mixing enhancement and supersonic core length reduction using rectangular outlet tabs.",
-        bullets: [
-          "Modeled convergent-divergent nozzle geometries with varying rectangular tab placements and blockage ratios.",
-          "Performed compressible CFD simulations in ANSYS Fluent to capture shock-cell structures and streamwise vortices.",
-          "Quantified centerline Mach decay and mixing efficiency improvements across operating nozzle pressure ratios."
-        ],
-        tags: ["ANSYS Fluent", "Supersonic Flow", "Propulsion", "Thesis"]
-      },
-      bwb: {
-        cat: "Aerospace Structures & FEA",
-        title: "Triangular Cavity Transverse Wing Loading on a Blended Wing Body",
-        desc: "Structural mechanics study evaluating how triangular cavity cutouts behave under transverse wing loading on an integrated Blended Wing Body (BWB) platform.",
-        bullets: [
-          "Built BWB wing-section structural models incorporating triangular cavity cutouts for mass reduction.",
-          "Applied transverse aerodynamic load distributions in ANSYS Mechanical to evaluate von Mises stress concentrations and deflection.",
-          "Compared baseline vs. cavity-modified configurations to identify optimal structural stiffness-to-weight ratios."
-        ],
-        tags: ["ANSYS Mechanical", "FEA", "Blended Wing Body", "Structures"]
-      },
-      pegasus: {
-        cat: "Industry R&D Internship",
-        title: "Aircraft Wing Structural & CFD Performance Evaluation",
-        desc: "Aerospace R&D project work completed during internship at Pegasus Aerospace Systems combining numerical flow simulation and structural analysis.",
-        bullets: [
-          "Conducted steady-state CFD simulations to analyze wing lift, drag polar, and flow separation behavior.",
-          "Authored MATLAB scripts to process aerodynamic datasets and verify analytical load calculations.",
-          "Assessed wing structural response under critical flight load cases to support design iteration."
-        ],
-        tags: ["ANSYS CFD", "MATLAB", "Wing Structures", "Pegasus Aerospace"]
-      },
-      cad: {
-        cat: "Mechanical Design & CAD",
-        title: "Precision 3D Part Modeling & Orthographic Assemblies",
-        desc: "Collection of aerospace and mechanical CAD components modeled directly from technical 2D orthographic drawings using industry-standard parametric workflows.",
-        bullets: [
-          "Constructed fully constrained parametric parts and multi-component assemblies in CATIA V5 and SolidWorks.",
-          "Applied manufacturing-aware features, tolerance callouts, and engineering drawing standards.",
-          "Prepared clean STEP/IGES geometry suitable for downstream FEA meshing and fabrication."
-        ],
-        tags: ["CATIA V5", "SolidWorks", "Orthographic Drawings", "GD&T"]
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#0A0F1D',
+            obsidian: '#0E1526',
+            carbon: '#131D33',
+            ivory: '#F1F5F9',
+            slateWarm: '#94A3B8',
+            icePure: '#87CEEB',
+            iceLight: '#E0F2FE',
+            iceDeep: '#3882A8',
+          }
+        }
       }
     };
-
-    // Category Filtering
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".project-card");
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
-        });
-      });
-    });
-
-    // Modal Logic
-    const modal = document.getElementById("projectModal");
-    const closeBtn = document.getElementById("closeModal");
-
-    cards.forEach(card => {
-      card.addEventListener("click", () => {
-        const data = projectDetails[card.dataset.project];
-        if (!data) return;
-        document.getElementById("modalCat").textContent = data.cat;
-        document.getElementById("modalTitle").textContent = data.title;
-        document.getElementById("modalDesc").textContent = data.desc;
-        document.getElementById("modalBullets").innerHTML = data.bullets.map(b => `<li>${b}</li>`).join("");
-        document.getElementById("modalTags").innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join("");
-        modal.classList.add("open");
-      });
-    });
-
-    closeBtn.addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => {
-      if (e.target === modal) modal.classList.remove("open");
-    });
   </script>
-</body>
-</html>
+
+  <style>
+    body {
+      background-color: #0A0F1D;
+      color: #F1F5F9;
+    }
+
+    /* Brushed Metallic Ice Blue & Silver Text Gradient */
+    .ice-text {
+      background: linear-gradient(135deg, #5BA4CF 0%, #E0F2FE 35%, #87CEEB 65%, #F8FAFC 85%, #4682B4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Brushed Metallic Ice Blue Button with Sheen */
+    .btn-ice {
+      background: linear-gradient(135deg, #5BA4CF 0%, #E0F2FE 35%, #87CEEB 65%, #F8FAFC 85%, #4682B4 100%);
+      background-size: 200% auto;
+      color: #0A0F1D;
+      box-shadow: 0 4px 20px -4px rgba(135, 206, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-ice:hover {
+      background-position: right center;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px -4px rgba(135, 206, 235, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    /* Subtle Aerospace Blueprint Grid + Radial Ice Blue Ambient Glow */
+    .aero-blueprint {
+      background-color: #0A0F1D;
+      background-image:
+        radial-gradient(circle at 80% 18%, rgba(135, 206, 235, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 12% 85%, rgba(56, 130, 168, 0.08) 0%, transparent 45%),
+        linear-gradient(rgba(135, 206, 235, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(135, 206, 235, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(241, 245, 249, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(241, 245, 249, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    }
+
+    /* Dark Glassmorphic Metallic Navy Card */
+    .metal-card {
+      background: linear-gradient(160deg, rgba(19, 29, 51, 0.92) 0%, rgba(14, 21, 38, 0.96) 100%);
+      border: 1px solid rgba(135, 206, 235, 0.22);
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(224, 242, 254, 0.07);
+      transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .metal-card:hover {
+      border-color: rgba(224, 242, 254, 0.55);
+      box-shadow: 0 18px 40px -14px rgba(135, 206, 235, 0.18), inset 0 1px 0 rgba(224, 242, 254, 0.16);
+    }
+
+    /* Thin Metallic Ice Blue Hairline Divider */
+    .ice-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(135, 206, 235, 0.35) 50%, transparent 100%);
+    }
+
+    /* Metallic Ice Blue Badge Pill */
+    .ice-pill {
+      background: rgba(135, 206, 235, 0.08);
+      border: 1px solid rgba(135, 206, 235, 0.28);
+      color: #E0F2FE;
+    }
+
+    /* Custom Dark-Navy Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0F1D; }
+    ::-webkit-scrollbar-thumb { background: #1E2C4A; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5BA4CF; }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-icePure/30 selection:text-ivory">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-void/90 backdrop-blur-md border-b border-[rgba(135,206,235,0.2)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex
